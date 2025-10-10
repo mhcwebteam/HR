@@ -24,7 +24,7 @@ const SalaryStackDetailsModal = ({ open, onClose, data, onStatusChange }) => {
     
    
     const grossSalaryForESI = basicSalary + hra + conveyance + educationAllowance;
-    const isESIAplicable = grossSalaryForESI >= 100000;
+    const isESIAplicable = grossSalaryForESI <= 10000;
     
   
     const employeeESIContribution = isESIAplicable ? Math.round(grossSalaryForESI * 0.0075) : 0;
@@ -37,8 +37,7 @@ const SalaryStackDetailsModal = ({ open, onClose, data, onStatusChange }) => {
     const deductions = employeePFContribution + employeeESIContribution + professionalTax;
     const targetGross = monthlyCTC - otherBenefits + deductions;
     const specialAllowance = Math.round(targetGross - basicSalary - hra - conveyance - educationAllowance);
-    
-    // Bonus (approximately 4% of annual CTC divided by 12)
+
     const bonus = Math.round((offerCTC * 0.04) / 12);
     
     return {
@@ -90,9 +89,9 @@ const SalaryStackDetailsModal = ({ open, onClose, data, onStatusChange }) => {
   }, [open, data]);
 
   const calculations = {
-    bonus: salaryComponents.basicSalary * 8.33 / 100,
+    bonus: Math.round(salaryComponents.basicSalary * 8.33 / 100),
 
-    specialAllowance: Math.max(0,
+    specialAllowance:   Math.round( Math.max(0,
       (offerCTC || 0) / 12 - (
         (salaryComponents?.basicSalary || 0) +
         (salaryComponents?.hra || 0) +
@@ -101,9 +100,9 @@ const SalaryStackDetailsModal = ({ open, onClose, data, onStatusChange }) => {
         (salaryComponents?.employerPFContribution || 0) +
         ((salaryComponents?.basicSalary || 0) * 8.33 / 100)
       )
-    ),
+    )),
 
-    grossSalary: (salaryComponents?.basicSalary || 0) + 
+    grossSalary: Math.round((salaryComponents?.basicSalary || 0) + 
       (salaryComponents?.hra || 0) + 
       (salaryComponents?.conveyance || 0) + 
       (salaryComponents?.educationAllowance || 0) + 
@@ -116,7 +115,7 @@ const SalaryStackDetailsModal = ({ open, onClose, data, onStatusChange }) => {
           (salaryComponents?.employerPFContribution || 0) +
           ((salaryComponents?.basicSalary || 0) * 8.33 / 100)
         )
-      ),
+      )),
 
     otherBenefits: salaryComponents.bonus + 
       salaryComponents.leaveTravelAllowance + 
